@@ -1,0 +1,22 @@
+{
+    "name": "MaxScripts",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a9420e37d7990b54abdef6ee51ae1a1e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.iam1337.extosc",
+            "expression": "",
+            "define": "EXTOSC_INSTALLED"
+        }
+    ],
+    "noEngineReferences": false
+}

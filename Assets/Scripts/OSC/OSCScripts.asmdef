@@ -1,0 +1,20 @@
+{
+    "name": "OSCScripts",
+    "rootNamespace": "",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.iam1337.extosc",
+            "expression": "",
+            "define": "EXTOSC_INSTALLED"
+        }
+    ],
+    "noEngineReferences": false
+}
