@@ -8,9 +8,9 @@
       "architecture": "x64"
     },
     "classnamespace": "box",
-    "rect": [100, 100, 1200, 800],
+    "rect": [50, 80, 1400, 900],
     "bglocked": 0,
-    "openinpresentation": 0,
+    "openinpresentation": 1,
     "default_fontsize": 12.0,
     "default_fontface": 0,
     "default_fontname": "Arial",
@@ -20,467 +20,804 @@
     "objectsnaponopen": 1,
     "statusbarvisible": 2,
     "toolbarvisible": 1,
-    "lefttoolbarpinned": 0,
-    "toptoolbarpinned": 0,
-    "righttoolbarpinned": 0,
-    "bottomtoolbarpinned": 0,
-    "toolbars_unpinned_last_save": 0,
-    "tallnewobj": 0,
-    "boxanimatetime": 200,
-    "enablehscroll": 1,
-    "enablevscroll": 1,
-    "devicewidth": 0.0,
-    "description": "Unity XR OSC Communication Template",
-    "digest": "Receive hand tracking from Quest 3S, send audio data back to Unity",
-    "tags": "OSC, Unity, VR, Quest, XR",
+    "description": "Unity XR OSC - Audio Reactive VR Control",
+    "digest": "Send audio analysis to Unity VR, receive hand tracking from Quest 3S",
+    "tags": "OSC, Unity, VR, Quest, XR, Audio",
     "boxes": [
       {
         "box": {
-          "id": "obj-1",
+          "id": "title",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 30, 400, 30],
-          "text": "Unity XR ↔ Max/MSP OSC Communication",
-          "fontsize": 20.0,
+          "patching_rect": [20, 20, 500, 35],
+          "presentation": 1,
+          "presentation_rect": [20, 15, 500, 35],
+          "text": "🎵 Unity XR ↔ Max/MSP Audio Bridge",
+          "fontsize": 24.0,
           "fontface": 1
         }
       },
       {
         "box": {
-          "id": "obj-2",
+          "id": "subtitle",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 65, 500, 20],
-          "text": "Receive hand/controller tracking from Unity, send audio analysis back"
+          "patching_rect": [20, 55, 400, 20],
+          "presentation": 1,
+          "presentation_rect": [20, 50, 400, 20],
+          "text": "USB Cable Connection (localhost) - Ports: In=8000, Out=9000"
         }
       },
       {
         "box": {
-          "id": "obj-separator1",
+          "id": "panel-receive",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 100, 550, 3],
-          "bgcolor": [0.5, 0.5, 0.5, 1.0]
+          "patching_rect": [20, 90, 400, 280],
+          "presentation": 1,
+          "presentation_rect": [20, 80, 400, 280],
+          "bgcolor": [0.2, 0.2, 0.25, 1.0],
+          "bordercolor": [0.4, 0.4, 0.5, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-receive-title",
+          "id": "receive-title",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 115, 300, 24],
-          "text": "📥 RECEIVE FROM UNITY (Port 8000)",
-          "fontsize": 14.0,
-          "fontface": 1
+          "patching_rect": [30, 100, 300, 24],
+          "presentation": 1,
+          "presentation_rect": [30, 90, 300, 24],
+          "text": "📥 FROM UNITY (Hand Tracking)",
+          "fontsize": 16.0,
+          "fontface": 1,
+          "textcolor": [0.9, 0.9, 0.9, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-udpreceive",
+          "id": "udpreceive",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "outlettype": [""],
-          "patching_rect": [30, 145, 100, 22],
+          "patching_rect": [30, 130, 100, 22],
           "text": "udpreceive 8000"
         }
       },
       {
         "box": {
-          "id": "obj-route-main",
+          "id": "oscroute-main",
           "maxclass": "newobj",
           "numinlets": 1,
-          "numoutlets": 6,
-          "outlettype": ["", "", "", "", "", ""],
-          "patching_rect": [30, 175, 520, 22],
-          "text": "route /unity/hand/left /unity/hand/right /unity/controller/left /unity/controller/right /unity/head"
+          "numoutlets": 4,
+          "outlettype": ["", "", "", ""],
+          "patching_rect": [30, 160, 350, 22],
+          "text": "route /unity/hand/left /unity/hand/right /unity/head"
         }
       },
       {
         "box": {
-          "id": "obj-route-left-hand",
+          "id": "oscroute-left",
           "maxclass": "newobj",
           "numinlets": 1,
-          "numoutlets": 3,
-          "outlettype": ["", "", ""],
-          "patching_rect": [30, 210, 180, 22],
+          "numoutlets": 4,
+          "outlettype": ["", "", "", ""],
+          "patching_rect": [30, 190, 200, 22],
           "text": "route /position /rotation /pinch"
         }
       },
       {
         "box": {
-          "id": "obj-left-hand-pos",
+          "id": "left-pos-label",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 240, 100, 20],
-          "text": "Left Hand Pos"
+          "patching_rect": [30, 220, 100, 20],
+          "presentation": 1,
+          "presentation_rect": [30, 130, 100, 20],
+          "text": "Left Hand X Y Z",
+          "textcolor": [0.7, 0.7, 0.7, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-unpack-left-pos",
+          "id": "unpack-left",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 3,
           "outlettype": ["float", "float", "float"],
-          "patching_rect": [30, 260, 80, 22],
+          "patching_rect": [30, 245, 100, 22],
           "text": "unpack f f f"
         }
       },
       {
         "box": {
-          "id": "obj-left-x",
+          "id": "left-x",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "outlettype": ["", "bang"],
-          "patching_rect": [30, 290, 50, 22]
+          "patching_rect": [30, 275, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [30, 150, 65, 22]
         }
       },
       {
         "box": {
-          "id": "obj-left-y",
+          "id": "left-y",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "outlettype": ["", "bang"],
-          "patching_rect": [85, 290, 50, 22]
+          "patching_rect": [90, 275, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [100, 150, 65, 22]
         }
       },
       {
         "box": {
-          "id": "obj-left-z",
+          "id": "left-z",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "outlettype": ["", "bang"],
-          "patching_rect": [140, 290, 50, 22]
+          "patching_rect": [150, 275, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [170, 150, 65, 22]
         }
       },
       {
         "box": {
-          "id": "obj-left-pinch",
-          "maxclass": "flonum",
-          "numinlets": 1,
-          "numoutlets": 2,
-          "outlettype": ["", "bang"],
-          "patching_rect": [220, 260, 70, 22]
-        }
-      },
-      {
-        "box": {
-          "id": "obj-pinch-label",
+          "id": "left-pinch-label",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [220, 240, 70, 20],
-          "text": "Left Pinch"
+          "patching_rect": [250, 220, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [250, 130, 80, 20],
+          "text": "Left Pinch",
+          "textcolor": [0.7, 0.7, 0.7, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-separator2",
+          "id": "left-pinch",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [250, 245, 70, 22],
+          "presentation": 1,
+          "presentation_rect": [250, 150, 70, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "left-pinch-meter",
+          "maxclass": "meter~",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": ["float"],
+          "patching_rect": [250, 275, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [250, 175, 150, 20]
+        }
+      },
+      {
+        "box": {
+          "id": "right-pos-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [30, 310, 100, 20],
+          "presentation": 1,
+          "presentation_rect": [30, 210, 100, 20],
+          "text": "Right Hand X Y Z",
+          "textcolor": [0.7, 0.7, 0.7, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "right-x",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [30, 335, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [30, 230, 65, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "right-y",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [90, 335, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [100, 230, 65, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "right-z",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [150, 335, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [170, 230, 65, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "right-pinch-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [250, 310, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [250, 210, 80, 20],
+          "text": "Right Pinch",
+          "textcolor": [0.7, 0.7, 0.7, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "right-pinch",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [250, 335, 70, 22],
+          "presentation": 1,
+          "presentation_rect": [250, 230, 70, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "right-pinch-meter",
+          "maxclass": "meter~",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": ["float"],
+          "patching_rect": [250, 365, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [250, 255, 150, 20]
+        }
+      },
+      {
+        "box": {
+          "id": "head-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [30, 380, 100, 20],
+          "presentation": 1,
+          "presentation_rect": [30, 290, 100, 20],
+          "text": "Head Position",
+          "textcolor": [0.7, 0.7, 0.7, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "head-x",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [30, 400, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [30, 310, 65, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "head-y",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [90, 400, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [100, 310, 65, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "head-z",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [150, 400, 55, 22],
+          "presentation": 1,
+          "presentation_rect": [170, 310, 65, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "panel-send",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 330, 550, 3],
-          "bgcolor": [0.5, 0.5, 0.5, 1.0]
+          "patching_rect": [450, 90, 500, 350],
+          "presentation": 1,
+          "presentation_rect": [440, 80, 500, 350],
+          "bgcolor": [0.15, 0.25, 0.2, 1.0],
+          "bordercolor": [0.3, 0.5, 0.4, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-send-title",
+          "id": "send-title",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 345, 300, 24],
-          "text": "📤 SEND TO UNITY (Port 9000)",
-          "fontsize": 14.0,
-          "fontface": 1
+          "patching_rect": [460, 100, 300, 24],
+          "presentation": 1,
+          "presentation_rect": [450, 90, 300, 24],
+          "text": "📤 TO UNITY (Audio Analysis)",
+          "fontsize": 16.0,
+          "fontface": 1,
+          "textcolor": [0.9, 0.9, 0.9, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-udpsend",
+          "id": "udpsend",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [30, 580, 140, 22],
+          "patching_rect": [460, 400, 140, 22],
           "text": "udpsend 127.0.0.1 9000"
         }
       },
       {
         "box": {
-          "id": "obj-amplitude-dial",
-          "maxclass": "dial",
-          "numinlets": 1,
-          "numoutlets": 1,
-          "outlettype": ["float"],
-          "patching_rect": [30, 375, 80, 80],
-          "size": 1.0
-        }
-      },
-      {
-        "box": {
-          "id": "obj-amp-label",
-          "maxclass": "comment",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "patching_rect": [30, 460, 80, 20],
-          "text": "Amplitude"
-        }
-      },
-      {
-        "box": {
-          "id": "obj-amp-pack",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "outlettype": [""],
-          "patching_rect": [30, 485, 180, 22],
-          "text": "pak /max/audio/amplitude f"
-        }
-      },
-      {
-        "box": {
-          "id": "obj-beat-button",
-          "maxclass": "button",
-          "numinlets": 1,
-          "numoutlets": 1,
-          "outlettype": ["bang"],
-          "patching_rect": [140, 405, 40, 40]
-        }
-      },
-      {
-        "box": {
-          "id": "obj-beat-label",
-          "maxclass": "comment",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "patching_rect": [140, 450, 50, 20],
-          "text": "Beat"
-        }
-      },
-      {
-        "box": {
-          "id": "obj-beat-msg",
-          "maxclass": "message",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "outlettype": [""],
-          "patching_rect": [140, 485, 120, 22],
-          "text": "/max/audio/beat 1"
-        }
-      },
-      {
-        "box": {
-          "id": "obj-color-slider",
-          "maxclass": "slider",
-          "numinlets": 1,
-          "numoutlets": 1,
-          "outlettype": [""],
-          "patching_rect": [280, 375, 150, 30],
-          "size": 1.0
-        }
-      },
-      {
-        "box": {
-          "id": "obj-color-label",
-          "maxclass": "comment",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "patching_rect": [280, 410, 100, 20],
-          "text": "Color (Hue 0-1)"
-        }
-      },
-      {
-        "box": {
-          "id": "obj-color-pack",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "outlettype": [""],
-          "patching_rect": [280, 485, 170, 22],
-          "text": "pak /max/visual/color f"
-        }
-      },
-      {
-        "box": {
-          "id": "obj-separator3",
-          "maxclass": "panel",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "patching_rect": [30, 620, 550, 3],
-          "bgcolor": [0.5, 0.5, 0.5, 1.0]
-        }
-      },
-      {
-        "box": {
-          "id": "obj-audio-title",
-          "maxclass": "comment",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "patching_rect": [30, 635, 300, 24],
-          "text": "🎵 AUDIO ANALYSIS (Example)",
-          "fontsize": 14.0,
-          "fontface": 1
-        }
-      },
-      {
-        "box": {
-          "id": "obj-toggle-audio",
+          "id": "audio-toggle",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "outlettype": ["int"],
-          "patching_rect": [30, 665, 24, 24]
+          "patching_rect": [460, 130, 30, 30],
+          "presentation": 1,
+          "presentation_rect": [450, 120, 30, 30]
         }
       },
       {
         "box": {
-          "id": "obj-audio-label",
+          "id": "audio-label",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
-          "patching_rect": [60, 665, 100, 20],
-          "text": "Audio On/Off"
+          "patching_rect": [495, 137, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [485, 127, 100, 20],
+          "text": "Audio On/Off",
+          "textcolor": [0.8, 0.8, 0.8, 1.0]
         }
       },
       {
         "box": {
-          "id": "obj-adc",
+          "id": "startwindow",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": [""],
+          "patching_rect": [460, 165, 80, 22],
+          "text": "startwindow"
+        }
+      },
+      {
+        "box": {
+          "id": "adc",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "outlettype": ["signal", "signal"],
-          "patching_rect": [30, 695, 40, 22],
-          "text": "adc~"
+          "patching_rect": [560, 165, 50, 22],
+          "text": "adc~ 1 2"
         }
       },
       {
         "box": {
-          "id": "obj-peakamp",
+          "id": "amplitude-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [460, 195, 100, 20],
+          "presentation": 1,
+          "presentation_rect": [450, 160, 100, 20],
+          "text": "🔊 Amplitude",
+          "textcolor": [0.8, 0.8, 0.8, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "peakamp",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "outlettype": ["float"],
-          "patching_rect": [30, 725, 80, 22],
+          "patching_rect": [560, 195, 80, 22],
           "text": "peakamp~ 50"
         }
       },
       {
         "box": {
-          "id": "obj-amp-out",
+          "id": "amplitude-meter",
+          "maxclass": "meter~",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": ["float"],
+          "patching_rect": [460, 220, 200, 25],
+          "presentation": 1,
+          "presentation_rect": [450, 180, 250, 30]
+        }
+      },
+      {
+        "box": {
+          "id": "amplitude-num",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "outlettype": ["", "bang"],
-          "patching_rect": [30, 755, 70, 22]
+          "patching_rect": [560, 250, 70, 22],
+          "presentation": 1,
+          "presentation_rect": [710, 185, 70, 22]
+        }
+      },
+      {
+        "box": {
+          "id": "amp-pak",
+          "maxclass": "newobj",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "outlettype": [""],
+          "patching_rect": [560, 280, 180, 22],
+          "text": "pak /max/audio/amplitude 0."
+        }
+      },
+      {
+        "box": {
+          "id": "color-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [460, 315, 100, 20],
+          "presentation": 1,
+          "presentation_rect": [450, 225, 100, 20],
+          "text": "🎨 Color (Hue)",
+          "textcolor": [0.8, 0.8, 0.8, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "color-slider",
+          "maxclass": "slider",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": [""],
+          "patching_rect": [460, 340, 300, 30],
+          "presentation": 1,
+          "presentation_rect": [450, 245, 300, 30],
+          "size": 1.0
+        }
+      },
+      {
+        "box": {
+          "id": "color-swatch",
+          "maxclass": "swatch",
+          "numinlets": 3,
+          "numoutlets": 2,
+          "outlettype": ["", "float"],
+          "patching_rect": [770, 340, 80, 50],
+          "presentation": 1,
+          "presentation_rect": [760, 235, 80, 50]
+        }
+      },
+      {
+        "box": {
+          "id": "color-pak",
+          "maxclass": "newobj",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "outlettype": [""],
+          "patching_rect": [560, 375, 160, 22],
+          "text": "pak /max/visual/color 0."
+        }
+      },
+      {
+        "box": {
+          "id": "beat-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [770, 195, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [790, 120, 80, 20],
+          "text": "🥁 Beat",
+          "textcolor": [0.8, 0.8, 0.8, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "beat-button",
+          "maxclass": "button",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": ["bang"],
+          "patching_rect": [770, 220, 60, 60],
+          "presentation": 1,
+          "presentation_rect": [790, 145, 60, 60],
+          "bgcolor": [1.0, 0.3, 0.3, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "beat-msg",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "outlettype": [""],
+          "patching_rect": [770, 290, 130, 22],
+          "text": "/max/audio/beat 1"
+        }
+      },
+      {
+        "box": {
+          "id": "metro-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [860, 195, 80, 20],
+          "presentation": 1,
+          "presentation_rect": [860, 120, 80, 20],
+          "text": "Auto Beat",
+          "textcolor": [0.8, 0.8, 0.8, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "metro-toggle",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": ["int"],
+          "patching_rect": [860, 220, 24, 24],
+          "presentation": 1,
+          "presentation_rect": [860, 145, 30, 30]
+        }
+      },
+      {
+        "box": {
+          "id": "tempo-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [890, 217, 40, 20],
+          "presentation": 1,
+          "presentation_rect": [895, 147, 40, 20],
+          "text": "BPM:",
+          "textcolor": [0.8, 0.8, 0.8, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "tempo-num",
+          "maxclass": "number",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "bang"],
+          "patching_rect": [890, 240, 50, 22],
+          "presentation": 1,
+          "presentation_rect": [895, 180, 50, 22],
+          "minimum": 30,
+          "maximum": 300
+        }
+      },
+      {
+        "box": {
+          "id": "tempo-to-ms",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": ["float"],
+          "patching_rect": [890, 270, 80, 22],
+          "text": "expr 60000./$f1"
+        }
+      },
+      {
+        "box": {
+          "id": "metro",
+          "maxclass": "newobj",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "outlettype": ["bang"],
+          "patching_rect": [860, 300, 60, 22],
+          "text": "metro 500"
+        }
+      },
+      {
+        "box": {
+          "id": "status-panel",
+          "maxclass": "panel",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [20, 450, 920, 50],
+          "presentation": 1,
+          "presentation_rect": [20, 445, 920, 50],
+          "bgcolor": [0.1, 0.1, 0.15, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "status-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [30, 460, 900, 30],
+          "presentation": 1,
+          "presentation_rect": [30, 455, 900, 30],
+          "text": "💡 Connect Quest via USB → Run setup_adb_port_forwarding.sh → Start Unity app → Data flows here!",
+          "fontsize": 14.0,
+          "textcolor": [0.6, 0.8, 0.6, 1.0]
         }
       }
     ],
     "lines": [
       {
         "patchline": {
-          "source": ["obj-udpreceive", 0],
-          "destination": ["obj-route-main", 0]
+          "source": ["udpreceive", 0],
+          "destination": ["oscroute-main", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-route-main", 0],
-          "destination": ["obj-route-left-hand", 0]
+          "source": ["oscroute-main", 0],
+          "destination": ["oscroute-left", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-route-left-hand", 0],
-          "destination": ["obj-unpack-left-pos", 0]
+          "source": ["oscroute-left", 0],
+          "destination": ["unpack-left", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-unpack-left-pos", 0],
-          "destination": ["obj-left-x", 0]
+          "source": ["unpack-left", 0],
+          "destination": ["left-x", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-unpack-left-pos", 1],
-          "destination": ["obj-left-y", 0]
+          "source": ["unpack-left", 1],
+          "destination": ["left-y", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-unpack-left-pos", 2],
-          "destination": ["obj-left-z", 0]
+          "source": ["unpack-left", 2],
+          "destination": ["left-z", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-route-left-hand", 2],
-          "destination": ["obj-left-pinch", 0]
+          "source": ["oscroute-left", 2],
+          "destination": ["left-pinch", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-amplitude-dial", 0],
-          "destination": ["obj-amp-pack", 1]
+          "source": ["audio-toggle", 0],
+          "destination": ["startwindow", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-amp-pack", 0],
-          "destination": ["obj-udpsend", 0]
+          "source": ["audio-toggle", 0],
+          "destination": ["adc", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-beat-button", 0],
-          "destination": ["obj-beat-msg", 0]
+          "source": ["adc", 0],
+          "destination": ["peakamp", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-beat-msg", 0],
-          "destination": ["obj-udpsend", 0]
+          "source": ["adc", 0],
+          "destination": ["amplitude-meter", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-color-slider", 0],
-          "destination": ["obj-color-pack", 1]
+          "source": ["peakamp", 0],
+          "destination": ["amplitude-num", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-color-pack", 0],
-          "destination": ["obj-udpsend", 0]
+          "source": ["amplitude-num", 0],
+          "destination": ["amp-pak", 1]
         }
       },
       {
         "patchline": {
-          "source": ["obj-toggle-audio", 0],
-          "destination": ["obj-adc", 0]
+          "source": ["amp-pak", 0],
+          "destination": ["udpsend", 0]
         }
       },
       {
         "patchline": {
-          "source": ["obj-adc", 0],
-          "destination": ["obj-peakamp", 0]
+          "source": ["color-slider", 0],
+          "destination": ["color-pak", 1]
         }
       },
       {
         "patchline": {
-          "source": ["obj-peakamp", 0],
-          "destination": ["obj-amp-out", 0]
+          "source": ["color-slider", 0],
+          "destination": ["color-swatch", 0]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["color-pak", 0],
+          "destination": ["udpsend", 0]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["beat-button", 0],
+          "destination": ["beat-msg", 0]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["beat-msg", 0],
+          "destination": ["udpsend", 0]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["metro-toggle", 0],
+          "destination": ["metro", 0]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["tempo-num", 0],
+          "destination": ["tempo-to-ms", 0]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["tempo-to-ms", 0],
+          "destination": ["metro", 1]
+        }
+      },
+      {
+        "patchline": {
+          "source": ["metro", 0],
+          "destination": ["beat-button", 0]
         }
       }
-    ]
+    ],
+    "parameters": {
+      "tempo-num": {
+        "value": 120
+      }
+    }
   }
 }

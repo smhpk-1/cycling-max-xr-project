@@ -33,6 +33,57 @@ This project serves as a clean template for creating XR experiences that interac
 4. Open `Assets/Scenes/BasicScene.unity` as your starting scene
 5. Connect your Meta Quest 3S and build for Android
 
+## 🔌 USB Cable Connection (Recommended)
+
+**This project is configured for USB cable connection** - no WiFi needed!
+
+### Why USB Cable?
+- ✅ **No network required** - Works anywhere, even without WiFi
+- ✅ **Ultra-low latency** - USB is much faster than WiFi (~5ms vs ~20-50ms)
+- ✅ **No firewall issues** - Avoids school/corporate network restrictions
+- ✅ **More reliable** - No packet loss or WiFi interference
+
+### Setup Steps
+
+1. **Connect Quest 3S to your laptop via USB-C cable**
+
+2. **Enable USB debugging on Quest:**
+   - Settings → System → Developer → USB Connection Dialog (Enable)
+   - When you connect, accept the "Allow USB Debugging" prompt
+
+3. **Run the ADB port forwarding script:**
+   
+   **macOS/Linux:**
+   ```bash
+   ./setup_adb_port_forwarding.sh
+   ```
+   
+   **Windows:**
+   ```batch
+   setup_adb_port_forwarding.bat
+   ```
+
+4. **Start Max/MSP** with the template patch
+
+5. **Build & Run** your Unity app to Quest
+
+### How It Works
+
+```
+┌─────────────────┐     USB Cable      ┌─────────────────┐
+│   Quest 3S      │◀═══════════════════▶│    Laptop       │
+│   (Unity App)   │    ADB Tunnel      │   (Max/MSP)     │
+└─────────────────┘                    └─────────────────┘
+      │                                       │
+      │ localhost:8000 ──────────────────────▶│ (OSC In)
+      │◀────────────────────────── localhost:9000 (OSC Out)
+```
+
+ADB port forwarding creates a tunnel through the USB cable, so both Quest and your laptop 
+communicate via `localhost` (`127.0.0.1`) - no network configuration needed!
+
+---
+
 ## 🎵 Max/MSP Integration
 
 ### OSC Port Configuration
